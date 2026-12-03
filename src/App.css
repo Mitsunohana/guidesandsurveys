@@ -1,0 +1,63 @@
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar {
+  display: flex; align-items: center; gap: 24px; padding: 12px 24px;
+  background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10;
+}
+.brand { font-weight: 700; color: var(--text-h); }
+.topbar nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+.topbar nav a { padding: 6px 10px; border-radius: 6px; color: var(--text); text-decoration: none; }
+.topbar nav a.active { background: #eaf0fe; color: var(--accent); font-weight: 600; }
+.status { font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.status.ok { background: #e3f6ea; color: var(--ok); }
+.status.wait { background: #fff4d6; color: var(--warn); }
+.status.off { background: #eef0f6; color: var(--muted); }
+
+.layout { display: flex; flex: 1; align-items: flex-start; }
+.content { flex: 1; padding: 28px; min-width: 0; }
+.panel {
+  width: 340px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--surface);
+  min-height: calc(100vh - 57px); padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  position: sticky; top: 57px; max-height: calc(100vh - 57px); overflow-y: auto;
+}
+.panel-section { border: 1px solid var(--border); border-radius: 8px; }
+.panel-section summary { padding: 8px 10px; font-weight: 600; color: var(--text-h); cursor: pointer; font-size: 13px; }
+.panel-body { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; gap: 6px; }
+.row > * { flex: 1; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+.debug { font-size: 11px; background: #11131c; color: #d6e2ff; padding: 8px; border-radius: 6px; overflow-x: auto; margin: 0; max-height: 300px; }
+.log { list-style: none; margin: 0; padding: 0; font-size: 12px; font-family: ui-monospace, Menlo, monospace; max-height: 220px; overflow-y: auto; }
+.log li { padding: 2px 0; border-bottom: 1px dashed var(--border); word-break: break-word; }
+.muted { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 16px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.card p { margin: 0 0 12px; }
+.big { font-size: 26px; font-weight: 700; color: var(--text-h); margin: 4px 0 12px; }
+.stats .big { margin-bottom: 0; }
+.bars { display: flex; align-items: flex-end; gap: 8px; height: 140px; margin: 12px 0 16px; }
+.bars div { flex: 1; background: var(--accent); opacity: 0.8; border-radius: 4px 4px 0 0; }
+.list { list-style: none; padding: 0; margin: 16px 0; }
+.list li { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+.toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.toggle input { width: auto; }
+#new-project-form { max-width: 480px; margin-top: 16px; }
+#new-project-form button { flex: 0 0 auto; }
+
+.setup { max-width: 480px; display: flex; flex-direction: column; gap: 12px; }
+.setup label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--text-h); }
+.toast { position: fixed; bottom: 20px; left: 20px; background: var(--text-h); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 50; }
+
+@media (max-width: 860px) {
+  .layout { flex-direction: column; }
+  .panel { width: 100%; position: static; max-height: none; min-height: 0; border-left: none; border-top: 1px solid var(--border); }
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
+  .content { padding: 16px; }
+}
+
+.dom-lab-stage { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+.dom-lab-slot { width: 220px; height: 90px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--border); border-radius: 10px; }
+.dom-lab-target { padding: 10px 18px; }
+.dom-lab-meta { font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.dom-lab-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+label.inline { display: flex; flex-direction: column; gap: 2px; font-size: 12px; max-width: 90px; }
